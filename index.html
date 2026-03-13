@@ -95,6 +95,51 @@
             font-size: 15px;
         }
 
+        /* Hero Grid Layout */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        /* Aesthetic Project Image Mockup */
+        .project-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 380px; /* Tamaño reducido para mejor estética */
+            justify-self: end;
+        }
+
+        .project-image-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .transparent-img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Sombra elegante para imágenes PNG/Webp transparentes */
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 20px rgba(99, 102, 241, 0.15));
+            transition: transform 0.5s ease;
+        }
+
+        .transparent-img:hover {
+            transform: translateY(-5px);
+        }
+
         /* Modules Grid */
         .modules-grid {
             display: grid;
@@ -282,13 +327,32 @@
             color: var(--text-muted);
         }
 
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .project-image-wrapper {
+                justify-self: center;
+                max-width: 80%;
+            }
+        }
+
         @media print {
             body { background: white; color: #000; padding: 0; }
             .container { max-width: 100%; }
-            .module-card, .tech-card, .phase, .pricing-box, .fintech-alert { border: 1px solid #ccc; background: #fff; color: #000; }
+            .module-card, .tech-card, .phase, .pricing-box, .fintech-alert, .project-image-container { border: 1px solid #ccc; background: #fff; color: #000; box-shadow: none; }
             h2, .phase-title, .logo, .doc-title h1, .module-card h4, .tech-card h4, .fintech-alert h4 { color: #000; }
             p, span, li { color: #333; }
             .price-tag { color: #000; }
+            
+            /* Ajustes estéticos para impresión de la imagen */
+            .hero-grid { display: flex; gap: 40px; align-items: center; margin-bottom: 40px; }
+            .hero-text { flex: 1; }
+            .project-image-wrapper { max-width: 250px; }
+            .project-image-glow { display: none; }
+            .transparent-img { filter: none !important; }
         }
     </style>
 </head>
@@ -308,15 +372,23 @@
             </div>
         </header>
 
-        <!-- Executive Summary -->
-        <section>
-            <h2>Descripción General</h2>
-            <p>
-                Diseñar y desarrollar una plataforma fintech modular orientada a mujeres en contextos de alta exclusión financiera en Colombia. La solución se plantea como una capa tecnológica de agregación (middleware), permitiendo una operación conectada a terceros autorizados sin necesidad de ser una entidad bancaria directa.
-            </p>
-            <p>
-                <strong>Enfoque principal:</strong> Protección de identidad, recepción de pagos digitales, wallet digital segura, gestión de fondos y una arquitectura preparada para escalar hacia servicios de ahorro y seguros.
-            </p>
+        <!-- Executive Summary & Project Image -->
+        <section class="hero-grid">
+            <div class="hero-text">
+                <h2>Descripción General</h2>
+                <p>
+                    Diseñar y desarrollar una plataforma fintech modular orientada a mujeres en contextos de alta exclusión financiera en Colombia. La solución se plantea como una capa tecnológica de agregación (middleware), permitiendo una operación conectada a terceros autorizados sin necesidad de ser una entidad bancaria directa.
+                </p>
+                <p>
+                    <strong>Enfoque principal:</strong> Protección de identidad, recepción de pagos digitales, wallet digital segura, gestión de fondos y una arquitectura preparada para escalar hacia servicios de ahorro y seguros.
+                </p>
+            </div>
+
+            <!-- Aesthetic Project Image -->
+            <div class="project-image-wrapper">
+                <div class="project-image-glow"></div>
+                <img src="https://uploads.onecompiler.io/4474z9257/44g7y23br/ChatGPT%20Image%2013%20mar%202026,%2007_02_13.webp" alt="Plataforma Fintech UI/UX" class="transparent-img">
+            </div>
         </section>
 
         <!-- Scope / Modules -->
